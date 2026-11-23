@@ -1,15 +1,24 @@
 # bNN sweep triage (Sonnet agent brief; read fully first)
 
-You are triaging the day's r/politics top posts for the Trump tracker
+You are triaging the news since the last sweep for the Trump tracker
 (/Users/brock/dev/politiboop/controversial-trump/data/controversies/*.json). You are READ-ONLY on
 /Users/brock/dev/politiboop. Write only inside the sweep folder named below, and only through Bash
 (heredocs or python); the harness refuses a subagent's Write tool.
 
 Sweep folder: <SWEEP_DIR>
-Feeds already saved there (do NOT refetch; the feed is rate-limited to about one call a minute):
-  day.rss  (top of the day, 100 Atom entries)   week.rss  (top of the week, 100 entries)
-Keep every day.rss post, and every week.rss post whose <published> is after <CUTOFF> (the previous
-sweep's fetch time); drop week posts seen in day.rss (same article link).
+Lead source (since b69, November 20, 2026: Reddit's RSS answers 404 for every subreddit and reddit.com is
+blocked in both browsers): nine Google News search feeds saved in gn/q1.rss ... gn/q9.rss (RSS 2.0, up to 100
+<item>s each, with <title> "Headline - Outlet", <link> a news.google.com redirect, <pubDate>, <source url=...>Outlet</source>).
+Queries: Trump; Trump administration; White House; Hegseth OR Pentagon; ICE OR immigration Trump; Justice
+Department Trump; Trump judge ruling; Trump tariffs; Trump election OR midterms (each with when:Nd). Keep items
+published after <CUTOFF> (the previous sweep's fetch time). The same event appears many times across outlets and
+feeds: cluster by event, and rank events by how many distinct outlets carry them (a proxy for the old upvote
+ranking), then by importance. Record the outlet names in the note; give the news.google.com link as article_url
+(research agents resolve it with fetch-article.js and cite only the real outlet URL). Skip opinion, live blogs
+with no single event, and local items with no Trump tie. If day.rss/week.rss (Reddit) are present because the
+feed came back, use them too, keeping their order as a ranking signal.
+Also triage these watch items from the previous sweep's holds, as stories of their own, even if the feeds miss
+them: <WATCH_ITEMS>
 Also saved there, when present: justsecurity.rss (Just Security's RSS feed, https://www.justsecurity.org/feed/,
 an RSS 2.0 feed with <item>, <title>, <link>, <pubDate>). Keep its items published after <CUTOFF>. Its
 "Just the Docs" posts link primary court filings and government documents: treat those as leads to the
@@ -20,9 +29,7 @@ to Just Security. Also triage these
 user-dropped URLs as stories of their own: <EXTRA_URLS>
 
 ## Parse
-Use python3 with regex (jsdom in the tracker's node_modules is broken). Each <entry> has <title>,
-<published>, a reddit <link>, and the article link is the <a href="...">[link]</a> inside <content>.
-Keep the feed order: it is the day's ranking.
+Use python3 with regex or xml.etree (jsdom in the tracker's node_modules is broken).
 
 ## Scope (the workspace rule; apply it, do not soften it)
 Everything must connect to Donald Trump: his own actions, statements and orders; his appointees acting
@@ -43,13 +50,13 @@ list the best article link first and the others as "also".
 
 ## Output
 1. Write `<SWEEP_DIR>/triage.tsv` through Bash with one line per story, tab-separated:
-   rank, verdict, existing_id_or_blank, title, article_url, published_utc, two_or_three_search_terms, note.
+   rank (E1, E2... by your event ranking; J# for Just Security; W# for watch items), verdict, existing_id_or_blank, title, article_url, published_utc, two_or_three_search_terms, note.
    Include SKIP and COVERED lines too, so the record is complete.
 2. In your final message (under 900 words): the NEW and UPDATE stories as a numbered list in priority
-   order (importance to the tracker first, then feed rank), each with title, outlet, verdict, the
+   order (importance to the tracker first, then outlet count), each with title, outlet, verdict, the
    existing id, and what is new; then a proposed split into research groups of five to seven stories
    (A, B, C...) that puts the stories likely to need web search first in each group; then one line per
-   SKIP and COVERED story with the reason. Say how many posts you read and how many were in scope.
+   SKIP and COVERED story with the reason. Say how many items you read, how many events you clustered, and how many were in scope.
 
 ## Limits
 No WebSearch, no article fetching (titles and the feed's own text are enough for triage; the research

@@ -1,6 +1,6 @@
 # bNN sweep research rules (read fully first)
 
-You are researching stories from the <DATES> r/politics top list for the Trump tracker
+You are researching stories from <DATES> news (Google News leads) for the Trump tracker
 (/Users/brock/dev/politiboop/controversial-trump/data/controversies/*.json). Credibility is the product.
 You are READ-ONLY on /Users/brock/dev/politiboop. Write only inside your own folder in this directory.
 

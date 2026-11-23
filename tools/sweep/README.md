@@ -34,8 +34,12 @@ write) and reviews every diff before committing.
 
 ## Feeds
 
-Fetch into the sweep folder, a minute apart for Reddit (rate limit): `day.rss`
-(`https://www.reddit.com/r/politics/top/.rss?t=day&limit=100`), `week.rss` when sweeps are days apart
-(`...?t=week&limit=100`), and `justsecurity.rss` (`https://www.justsecurity.org/feed/`, added October 29,
-2026: its "Just the Docs" posts carry primary court documents, and its trackers, such as the
-"presumption of regularity" study, collect judges' findings against the administration with citations).
+Since b69 (November 20, 2026) Reddit's RSS answers 404 for every subreddit and reddit.com is blocked in
+both browsers, so the lead source is nine Google News search feeds, fetched into `gn/q1.rss` ... `gn/q9.rss`
+with `https://news.google.com/rss/search?q=<query>+when:<N>d&hl=en-US&gl=US&ceid=US:en`, N the days since the
+last sweep: `Trump`, `Trump administration`, `White House`, `Hegseth OR Pentagon`, `ICE OR immigration Trump`,
+`Justice Department Trump`, `Trump judge ruling`, `Trump tariffs`, `Trump election OR midterms`. Probe Reddit
+once per sweep (`https://www.reddit.com/r/politics/top/.rss?t=day&limit=100`); if it is back, save it as
+`day.rss` too. Also fetch `justsecurity.rss` (`https://www.justsecurity.org/feed/`, added October 29, 2026: its
+"Just the Docs" posts carry primary court documents, and its trackers collect judges' findings against the
+administration with citations). Fill `<WATCH_ITEMS>` in the triage brief from the previous sweep's holds.
