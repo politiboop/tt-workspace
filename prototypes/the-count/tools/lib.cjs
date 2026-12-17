@@ -1,4 +1,4 @@
-// Shared helpers for The Count's prologue tools. Every path comes from topics.cjs, so a tool runs for any topic.
+// Shared helpers for The Tally's prologue tools. Every path comes from topics.cjs, so a tool runs for any topic.
 'use strict';
 const fs = require('fs');
 const path = require('path');

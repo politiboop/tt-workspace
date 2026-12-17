@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Story | The Count (prototype)</title>
-<meta name="description" content="The Count told in order: a sourced prologue, then the count, era by era, with its threads and totals.">
+<title>The Story | The Tally (prototype)</title>
+<meta name="description" content="The Tally told in order: a sourced prologue, then the count, era by era, with its threads and totals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -114,6 +114,10 @@ h3.l { font-size: clamp(22px, 2.3vw, 34px); max-width: 36ch; }
 h3.lab { font: 500 11px/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin-top: 22px; max-width: none; }
 .stepnote { margin-top: 14px; max-width: 60ch; border-left: 3px solid var(--ink-3l); padding: 2px 0 2px 14px; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 .stepnote .lbl { font: 500 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); display: block; margin-bottom: 5px; }
+.take { margin-top: 28px; max-width: 58ch; border-top: 2px solid var(--red); padding-top: 14px; }
+.take-lbl { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
+.take-p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+@media (max-width: 640px) { .take { margin-top: 22px; } .take-p { font-size: 16px; } }
 details.notes { margin-top: 28px; max-width: 64ch; border-top: 1px solid var(--rule); padding-top: 12px; }
 details.notes summary { cursor: pointer; font: 500 11px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); list-style: none; }
 details.notes summary::-webkit-details-marker { display: none; }
@@ -179,7 +183,7 @@ section a, section button { scroll-margin-block: 72px 110px; }
 <a class="skip" href="#main">Skip to the story</a>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 <header class="top">
-  <span class="brand"><b>The Count</b> · the story · prototype</span>
+  <span class="brand"><b>The Tally</b> · the story · prototype</span>
   <nav class="links" aria-label="Other readings"><a class="caut" href="#cautions">Cautions</a><a href="count.html" data-carry="count.html"><span id="lk-all">All at once</span> <span aria-hidden="true">→</span></a><a href="focus.html" data-carry="focus.html">One act at a time <span aria-hidden="true">→</span></a><a href="index.html" data-carry="index.html">Choose what to see</a></nav>
 </header>
 <nav class="ctl" aria-label="Story controls">
@@ -271,6 +275,16 @@ const TERM_OF = (it) => CHAP[it.chapter] ? CHAP[it.chapter].term : it.chapter;
 // the period filter's own labels, as a phrase: "Only the second term" reads "the second term"
 const TERM_LABEL = Object.fromEntries(T.terms.filter((x) => x.t).map((x) => [x.t, lcFirst(x.label.replace(/^Only /, ''))]));
 const termCount = (t) => items.filter((it) => TERM_OF(it) === t).length;
+// the author's take: the one opinion on the site, labeled, with its numbers from the ledger and its prologue sentences from the topic
+const words = (n) => { const o = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], t = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']; return n < 20 ? o[n] : t[Math.floor(n / 10)] + (n % 10 ? '-' + o[n % 10] : ''); };
+const take = () => {
+  const since = (T.chapters.find((c) => c.key === 'second25') || {}).from; if (!since) return '';
+  const n2 = items.filter((it) => it.date >= since).length;
+  const [y1, m1, d1] = parts(since), [y2, m2, d2] = parts(D.stats.last);
+  const months = (y2 - y1) * 12 + (m2 - m1) - (d2 < d1 ? 1 : 0);
+  const close = PRO && T.story && T.story.take ? T.story.take : 'A reader who has walked the wall can weigh them without my help.';
+  return `<div class="take"><p class="take-lbl">A word from the author</p><p class="take-p">Everything above is the record: ${nf(N)} documented acts, each with its sources, one mark apiece. This paragraph is the one place I speak for myself. Few of these acts, taken alone, held the country’s attention for more than a week; each was a day’s story, then replaced by the next. That is why I counted them rather than ranked them. Of those marks, ${nf(n2)} were made in the ${months < 100 ? words(months) : nf(months)} months since ${esc(longDate(since))}. ${smart(esc(close))}</p></div>`;
+};
 const spanMonths = (a, b) => { const [y1, m1] = parts(a), [y2, m2] = parts(b); return (y2 - y1) * 12 + (m2 - m1) + 1; };
 const coverage = (its, key, hasRate) => { const tr = its.filter((it) => it.tracker).length, n = its.length; const how = tr === n ? `All ${n} of this era's acts come from the Trump Tracker${key === 'second26' ? ', which has followed the year day by day' : ''}.` : tr === 0 ? `None of this era's ${n} acts comes from the Trump Tracker; all ${n} were added by new research for the ledger.` : `${tr} of this era's ${n} acts ${tr === 1 ? 'comes' : 'come'} from the Trump Tracker; the other ${n - tr} were added by new research for the ledger.`; return `${how} A count of what is documented, not of everything that happened${hasRate ? '; the pace is not comparable across eras' : ''}.`; };
 // links that describe a whole term or a thread drop the reader's filter; the header links keep it
@@ -337,7 +351,7 @@ for (const ch of D.chapters) {
 }
 const tIntro = D.totals.find((t) => !t.figure), tRows = D.totals.filter((t) => t.figure);
 html += `<section data-kind="totals" id="s-totals"><p class="eyebrow"><b>Part three</b><span>the totals, as each source states them</span></p><h2>The record's totals, one figure at a time.</h2>${tIntro ? `<p class="dek">${md(tIntro.measure)}</p>` : ''}<div class="totals">${tRows.map((t) => `<div class="total"><b>${inline(t.figure)}</b><p>${md(t.measure)}</p>${srcLinks(t.sources)}</div>`).join('')}</div></section>`;
-html += `<section class="end" data-kind="end" id="s-end"><p class="eyebrow"><b>${esc(T.name)}</b><span>${esc(monthYear(D.stats.first))} to ${esc(monthYear(D.stats.last))}</span></p><h2>That is <em>${nf(N)}.</em></h2><p class="dek">${nf(N)} documented acts and ${nf(D.stats.sources)} sources cited in the ledger${PRO ? (SETUP.length ? `; ${SETUP.length} of the prologue's ${beats.length} steps are outside the count` : `; all ${beats.length} of the prologue's steps are among those acts`) : ''}. A count of what is documented, not of everything that happened.</p><div class="cta"><a class="btn red" href="${withQ('count.html', {}, '#explore')}">Zoom out <span aria-hidden="true">→</span></a><a class="btn" href="${withQ('focus.html')}">One act at a time</a><a class="btn" href="${withQ('count.html')}">All at once</a><a class="btn" href="#s-hero">Start over</a></div></section>`;
+html += `<section class="end" data-kind="end" id="s-end"><p class="eyebrow"><b>${esc(T.name)}</b><span>${esc(monthYear(D.stats.first))} to ${esc(monthYear(D.stats.last))}</span></p><h2>That is <em>${nf(N)}.</em></h2><p class="dek">${nf(N)} documented acts and ${nf(D.stats.sources)} sources cited in the ledger${PRO ? (SETUP.length ? `; ${SETUP.length} of the prologue's ${beats.length} steps are outside the count` : `; all ${beats.length} of the prologue's steps are among those acts`) : ''}. A count of what is documented, not of everything that happened.</p>${take()}<div class="cta"><a class="btn red" href="${withQ('count.html', {}, '#explore')}">Zoom out <span aria-hidden="true">→</span></a><a class="btn" href="${withQ('focus.html')}">One act at a time</a><a class="btn" href="${withQ('count.html')}">All at once</a><a class="btn" href="#s-hero">Start over</a></div></section>`;
 if (problems.length) html = html.replace('<section class="hero" data-kind="hero" id="s-hero">', `<section class="hero" data-kind="hero" id="s-hero"><p class="pend">Data check failed: ${problems.length} disagreement${problems.length === 1 ? '' : 's'} between the prologue and the ledger; see the console.</p>`);
 $('main').innerHTML = html;
 const sections = [...document.querySelectorAll('section')];
@@ -497,7 +511,7 @@ let timer = 0;
 const atEnd = () => activeIdx() >= sections.length - 1 && overflowBelow() <= SLACK;
 // Play dwells longer on wordier screens (reading pace of about 3.5 words a second, 7 to 30 seconds), and 9 seconds on each part of a tall one;
 // the dwell is read 800 ms after a move so it describes the screen that arrived, and hidden link text is not counted
-const visibleWords = (el) => [...el.querySelectorAll('h1, h2, h3, .h-sub, .dek, .prose, .why, .frame, .list, .stat, .cave, .entry, .pend, .stepnote')].map((e) => e.textContent).join(' ').split(/\s+/).filter(Boolean).length;
+const visibleWords = (el) => [...el.querySelectorAll('h1, h2, h3, .h-sub, .dek, .prose, .why, .frame, .list, .stat, .cave, .entry, .pend, .stepnote, .take-p')].map((e) => e.textContent).join(' ').split(/\s+/).filter(Boolean).length;
 const dwellFor = () => { if (overflowBelow() > SLACK) return 9000; const words = activeEl ? visibleWords(activeEl) : 0; return Math.max(7000, Math.min(30000, words / 3.5 * 1000)); };
 function setPlay(on) {
   clearTimeout(timer); timer = 0;
@@ -525,7 +539,7 @@ document.querySelectorAll('a[data-carry]').forEach((a) => { a.href = a.dataset.c
 // ── go ────────────────────────────────────────────────────────────────────
 buildWall(); buildStrip();
 // the other readings offer the story first to anyone who has not seen it; opening it is what counts
-try { localStorage.setItem('thecount.' + (document.documentElement.dataset.topic || 'corruption') + '.story.seen', new Date().toISOString().slice(0, 10)); } catch {}
+try { localStorage.setItem('thetally.' + (document.documentElement.dataset.topic || 'corruption') + '.story.seen', new Date().toISOString().slice(0, 10)); } catch {}
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { buildWall(); buildStrip(); }, 150); });
 const start = location.hash && document.getElementById((() => { const h = location.hash.slice(1); try { return decodeURIComponent(h); } catch { return h; } })());
 if (start) { requestAnimationFrame(() => start.scrollIntoView({ behavior: 'auto', block: 'start' })); } else setSection(0);

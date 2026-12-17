@@ -1485,7 +1485,7 @@
   "Not in the verified set, so not printed: Trump's 2023 vows to scrutinize the media and to 'come down hard' on MSNBC, the Meta settlement, the CPB board firings, Carr's Comcast and Disney DEI probes (the Disney beat says only that the FCC's stated ground was a Disney diversity probe), license threats between the terms other than CBS in 2024, and the D.C. Circuit's finding that the AP was 'not likely to succeed' on its viewpoint claims. That last one has no beat text, so the limits section says only that the panel stayed most of the injunction.",
   "Dropped from the access section: the 2024 Hillyard pool beat (ledger:2024-01-21). Its quote is Hillyard's account of what the campaign said, and the fragment leaves out the condition that the pool would be cut off only if he was NBC's pooler. The 2024 step now rests on the election-night credential denials, which named Politico, Axios and Puck.",
   "Briefings: the only White House briefing step in the corpus is the March 2019 end of regular briefings. No verified beat records the White House briefing schedule in the second term. The NPR note that the Pentagon has held no news briefing since May is in the Hegseth 'treason' entry, which is left out.",
-  "Corpus conflicts that the outline follows the ledger on: the ledger and ECF 35 date the Pentagon credential ruling March 20, 2026, while tracker entry pentagon-media-rules-war-reporting-suppressed says March 21. The ledger dates Friedman's violation finding April 9, while the tracker says April 10. For the BLS firing, the ledger says August 1, 2025 and the tracker says August 15. [Update, October 27, 2026: the tracker entry now gives August 1, 2025, with a correction note.]",
+  "Corpus conflicts that the outline follows the ledger on: the ledger and ECF 35 date the Pentagon credential ruling March 20, 2026, while tracker entry pentagon-media-rules-war-reporting-suppressed says March 21. The ledger dates Friedman's violation finding April 9, while the tracker says April 10. For the BLS firing, the ledger says August 1, 2025 and the tracker says August 15. [Update, October 27, 2026: the tracker entry now gives August 1, 2025, with a correction note.] [Update, October 27, 2026: the tracker entry now dates the ruling March 20 and cites the opinion.]",
   "Out of scope or misfiled in the prior outline: the Pentagon's denial of Sen. Murphy's base visit is information withheld from Congress, not from the public, and is excluded. The Sanger and Hegseth 'treason' remarks are rhetoric, not removals of data or briefings, so they are left out rather than filed under data.",
   "Left out for space or as acts the count itself records (the Shut Out thread among them). Access: the CNN TV-pool removal (Sept. 20, 2026), the state-dinner and Air Force One exclusions (Sept. 24 and 26), the antitrust probe of the pool networks (Oct. 9), Feinberg's removal from the pool (Oct. 21), the Pentagon's 'next generation' press corps, the CENTCOM blacklist, the March 23, 2026 Pentagon rules (covered by the limits step on the appellate stays). FCC: KCBS, Colbert, the View filing, Nexstar-Tegna, the ProPublica gala gifts, the Severs nomination, Welker, Kimmel's Talarico interview, the fake-polls warning, the ABC and NBC speech demand, the Paramount foreign-ownership waiver. Suits: the CBS suit (covered by the Paramount settlement line), the BBC $1 billion demand, the $15 billion New York Times suit and the order striking it, the WSJ dismissal with leave to amend, the 2024 Selzer filing (covered by the dismissal), the 2021 New York Times tax suit and fee award, the CNN 'investigation' post, the jail threat, the 'should be arrested' post, the Bolton suit. Public media: Pack's bias inquiries and Judge Howell's injunction (2020), CNN's Iran broadcasting report (single source). Records: the Hegseth leak task force, the FBI inquiry into a Times reporter, the Lemon and Fort arrests, the WSJ and Post subpoenas, the Cole subpoena, the Iran-leak prosecution demand, the leakers-jail post, Guevara's deportation, the review of foreign journalists' social media, the 240-day visa cap. Data: the CDC databases, the casualty counts, the IRS filing data, the Presidential Records Act opinion and injunction, the CDC COVID study, the 'gender ideology' takedown and its restoration, Hassett, the ICE mortality reviews, NOAA and Dorian, the EPA climate pages. Limits: the 2016 and 2018 libel promises, the Portland and Chicago restraining orders, the FTC injunction in the Media Matters case.",
   "No section rests on fewer than two entries. Access rests on eight ledger items and no tracker entry. FCC rests on four tracker entries and four ledger items, public media on two and five, suits on three and five, records on two and six, data on three and five, and limits on two and six.",
@@ -1809,13 +1809,12 @@
     ]
    },
    {
-    "text": "Records disagree on two dates, and the page follows this count’s own: the Pentagon credential ruling, March 20, 2026 (another says March 21); Friedman’s violation finding, April 9 (April 10).",
+    "text": "Records disagree on one date, and the page follows this count’s own: Friedman’s violation finding, April 9 (April 10).",
     "from": [
      "gap:5",
      "caution:3"
     ],
     "steps": [
-     "ledger:2025-09-18 The Pentagon requires credentialed",
      "ledger:2026-03-23 The Pentagon Imposes New"
     ]
    },
@@ -2015,14 +2014,6 @@
     "text": "The Pentagon Press Association's quotation is a fragment.",
     "from": [
      "caution:4"
-    ]
-   },
-   {
-    "id": "ledger:2025-09-18 The Pentagon requires credentialed",
-    "text": "The ruling date, March 20, 2026, follows this count's records and the court filing; another record says March 21.",
-    "from": [
-     "gap:5",
-     "caution:3"
     ]
    },
    {

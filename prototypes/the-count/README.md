@@ -1,4 +1,6 @@
-# The Count (prototype)
+# The Tally (prototype)
+
+*The Tally was The Count until October 27, 2026; the folder `prototypes/the-count`, the launch entry `the-count` and the wiki pages keep the old slug.*
 
 The corruption ledger, counted: one tally mark per documented act, read three ways from one data
 file. Built October 26, 2026 from `trump-corruption-chronology.md` at the workspace root.
@@ -262,4 +264,4 @@ surfaces, in this order: self-dealing `#d03b3b`, foreign `#1fa8a8`, crypto `#b58
 - **Pacing.** 38 steps is a long scroll. Per-quarter steps for the first term, or per-chapter,
   would shorten it; the length is also the point.
 - **A take.** The page has no opinion block. Deep Dives allows one under "Our take."
-- **The name.** "The Count" is a working title.
+- **The name.** "The Tally" is a working title.

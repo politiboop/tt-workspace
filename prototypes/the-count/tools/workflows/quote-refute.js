@@ -2,7 +2,7 @@
 // After: node tools/quotes.cjs apply <topic> <this run's output file> --write
 export const meta = {
   name: 'count-quote-refute',
-  description: 'For every quote in a prologue of The Count, a skeptic opens the entry or ledger item and tries to refute the attribution the sweep gave it',
+  description: 'For every quote in a prologue of The Tally, a skeptic opens the entry or ledger item and tries to refute the attribution the sweep gave it',
   phases: [{ title: 'Refute', detail: 'one Sonnet skeptic per quote, defaulting to refuted', model: 'sonnet' }],
 }
 const A = args

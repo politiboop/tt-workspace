@@ -1,4 +1,4 @@
-// The prologue sweep for any topic of The Count. Run with the Workflow tool:
+// The prologue sweep for any topic of The Tally. Run with the Workflow tool:
 //   Workflow({ scriptPath: 'prototypes/the-count/tools/workflows/prologue-sweep.js', args: <output of node tools/args.cjs <topic> sweep> })
 // args: { topic, dir (tracker entries), ledger (markdown), prior (this topic's existing prologue, for a regenerate) or example
 //         (another topic's prologue, for the shape), prologue: { title, intro, framing, whyRule, termNote, precedents, gapsRule,
@@ -6,7 +6,7 @@
 // Then: node tools/assemble-prologue.cjs <topic> <this run's output file> --write
 export const meta = {
   name: 'count-prologue-sweep',
-  description: 'Sourced sweep of the tracker corpus and a topic ledger for a prologue outline in the shape The Count story page reads: themed finders, a verifier per theme, synthesis, a completeness critic, one gap-fill round, final outline',
+  description: 'Sourced sweep of the tracker corpus and a topic ledger for a prologue outline in the shape The Tally story page reads: themed finders, a verifier per theme, synthesis, a completeness critic, one gap-fill round, final outline',
   phases: [
     { title: 'Find', detail: 'one Sonnet finder per theme over the tracker corpus and the ledger', model: 'sonnet' },
     { title: 'Verify', detail: 'one Sonnet verifier per theme checks every beat, quote and speaker against its entry', model: 'sonnet' },

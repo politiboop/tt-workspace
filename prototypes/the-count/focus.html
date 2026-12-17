@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One at a Time | The Count (prototype)</title>
+<title>One at a Time | The Tally (prototype)</title>
 <meta name="description" content="The ledger read one act at a time: each act alone on the page, with the wall of marks beside it and the one in front of you lit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,14 +177,14 @@ html.has-storybar section { padding-top: calc(14vh + 100px); }
 <body>
 <div class="bar" aria-hidden="true"><i id="bar"></i></div>
 <header class="top">
-  <span class="brand"><b id="brand-name">The Count</b> · one at a time<span class="pc"> · prototype</span></span>
+  <span class="brand"><b id="brand-name">The Tally</b> · one at a time<span class="pc"> · prototype</span></span>
   <nav class="links"><button class="fbtn" id="fbtn" type="button" aria-controls="fpanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span id="fbtn-text">Filter</span></button><a href="count.html" data-carry="count.html">All at once →</a><a href="count.html#explore" data-carry="count.html" data-hash="#explore">Zoom out →</a><a href="story.html" data-carry="story.html">The story →</a><a href="index.html" data-carry="index.html">Choose what to see</a></nav>
 </header>
 <div class="storybar" id="storybar" hidden><span><b>This count opens with a story.</b> <span id="storybar-what">What changed, then the count, era by era.</span></span><a id="storybar-go" href="story.html">Read the story <span aria-hidden="true">→</span></a><button type="button" id="storybar-skip">Skip the story</button></div>
 <script>
 (() => {
   // a reader who has opened the story, or chose to skip it (on the door or here), is not asked again
-  const TK = document.documentElement.dataset.topic || 'corruption'; const SK = (k) => 'thecount.' + TK + '.' + k;
+  const TK = document.documentElement.dataset.topic || 'corruption'; const SK = (k) => 'thetally.' + TK + '.' + k;
   const q = new URLSearchParams(location.search);
   let seen = false, skipped = q.get('story') === 'skipped';
   try { seen = !!localStorage.getItem(SK('story.seen')); skipped = skipped || !!localStorage.getItem(SK('story.skipped')); if (q.get('story') === 'skipped') localStorage.setItem(SK('story.skipped'), new Date().toISOString().slice(0, 10)); } catch (e) {}

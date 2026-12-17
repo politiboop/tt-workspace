@@ -3,7 +3,7 @@
  "subtitle": "*Working document. Compiled October 25, 2026 from the Trump Tracker corpus (1,271 sourced entries), the Deep Dives corruption data, the Civics Desk corruption explainer, and new research for the periods those sources cover thinly (the first term and the gap between terms). Every item carries at least two sources or a primary document; every URL was loaded and checked before it was written here. Where the record is an allegation rather than a finding, the entry says so.*",
  "topic": {
   "key": "corruption",
-  "name": "The Count",
+  "name": "The Tally",
   "edition": "The corruption edition",
   "kicker": "a corruption ledger",
   "unit": "acts of corruption",
@@ -200,6 +200,7 @@
    "introGap": "One: the record does not show Trump keeping Congress from banning stock trading; it shows him backing a ban limited to Congress and attacking the one bill that also covered the president, so that sits in the last section among the law’s limits.",
    "coldOpen": "crypto and memecoin income",
    "storybar": "oversight and the law around Trump",
+   "take": "The prologue shows what was removed, loosened or turned before and during those months. It does not say that one caused the other, and neither will I. A reader who has walked the wall can decide that without my help.",
    "hasPrologue": true
   }
  },
@@ -1237,7 +1238,7 @@
    ]
   }
  ],
- "built": "2026-10-27",
+ "built": "2026-12-17",
  "families": {
   "profit": {
    "label": "Self-dealing, emoluments and public money",

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds each topic's edition of The Count: parses the topic's ledger (a markdown chronology at the
+// Builds each topic's edition of The Tally: parses the topic's ledger (a markdown chronology at the
 // workspace root that carries its own URL gate) into <out>/ledger.json, folds in the Deep Dives data
 // files the topic follows as threads, snapshots the tracker titles its prologue cites, and copies the
 // four topic-agnostic pages from src/ into <out>/. Nothing here is written by hand: every item, label,
@@ -129,7 +129,7 @@ function build(T) {
     families: Object.fromEntries(Object.entries(T.families).map(([k, f]) => [k, { label: f.label, short: f.short, color: f.color }])),
     familyOrder: Object.keys(T.families),
     door: T.door,
-    story: { topicList: T.story.topicList, introGap: T.story.introGap || '', coldOpen: T.story.coldOpen ? T.story.coldOpen.source : null, storybar: T.story.storybar || '', hasPrologue },
+    story: { topicList: T.story.topicList, introGap: T.story.introGap || '', coldOpen: T.story.coldOpen ? T.story.coldOpen.source : null, storybar: T.story.storybar || '', take: T.story.take || '', hasPrologue },
   };
   const out = {
     title, subtitle, topic, threads,

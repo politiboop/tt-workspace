@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Count | all at once (prototype)</title>
+<title>The Tally | all at once (prototype)</title>
 <meta name="description" content="Every documented act in a sourced ledger, one mark each. A prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -458,7 +458,7 @@ html.has-storybar body { padding-bottom: 110px; }
 <script>
 (() => {
   // a reader who has opened the story, or chose to skip it (on the door or here), is not asked again
-  const TK = document.documentElement.dataset.topic || 'corruption'; const SK = (k) => 'thecount.' + TK + '.' + k;
+  const TK = document.documentElement.dataset.topic || 'corruption'; const SK = (k) => 'thetally.' + TK + '.' + k;
   const q = new URLSearchParams(location.search);
   let seen = false, skipped = q.get('story') === 'skipped';
   try { seen = !!localStorage.getItem(SK('story.seen')); skipped = skipped || !!localStorage.getItem(SK('story.skipped')); if (q.get('story') === 'skipped') localStorage.setItem(SK('story.skipped'), new Date().toISOString().slice(0, 10)); } catch (e) {}
@@ -474,7 +474,7 @@ html.has-storybar body { padding-bottom: 110px; }
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow"><a href="index.html" id="h-name">The Count</a> · all at once · <span id="h-last">—</span></p>
+      <p class="eyebrow"><a href="index.html" id="h-name">The Tally</a> · all at once · <span id="h-last">—</span></p>
       <h1>All at <em>once</em>.</h1>
       <p class="deck" id="deck">Every documented act in the ledger, one mark each. Scroll to count them. Then zoom out.</p>
 

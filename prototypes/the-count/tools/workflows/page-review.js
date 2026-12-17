@@ -2,7 +2,7 @@
 // args from node tools/args.cjs <topic> review [port]. Apply its findings by hand to src/story.html, topics.cjs or the prologue; then rebuild.
 export const meta = {
   name: 'count-page-review',
-  description: 'One reviewer checks an edition of The Count story page: the hand-written copy against the house rules and the data, the prologue\'s theses and lines against their entries, and the page\'s behavior for this edition\'s counts',
+  description: 'One reviewer checks an edition of The Tally story page: the hand-written copy against the house rules and the data, the prologue\'s theses and lines against their entries, and the page\'s behavior for this edition\'s counts',
   phases: [{ title: 'Review', detail: 'one Opus reviewer in headless Chrome', model: 'opus' }],
 }
 const A = args

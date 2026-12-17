@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Count (prototype)</title>
+<title>The Tally (prototype)</title>
 <meta name="description" content="Every act in the ledger, counted. Choose what you want to see and how you want to read it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,8 @@ a { color: inherit; }
 .q .qn { font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
 .q h2 { font: 700 clamp(24px, 2.6vw, 34px)/1.1 var(--serif-d); letter-spacing: -0.015em; margin-top: 10px; }
 .q .hint { margin-top: 6px; font-size: 15px; color: var(--ink-3); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.q .qsub { margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--ink-2); max-width: 56ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .ch { font: 400 13.5px/1.2 var(--serif); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 10px; background: var(--paper); text-align: left; }
 .ch b { font: 400 11px var(--mono); letter-spacing: .06em; color: var(--ink-3); }
 .ch:hover { border-color: var(--ink); }
@@ -87,29 +88,32 @@ a { color: inherit; }
 </head>
 <body>
 <header class="top">
-  <span class="brand"><b id="brand">The Count</b> · prototype</span>
+  <span class="brand"><b id="brand">The Tally</b> · prototype</span>
   <a class="skip" href="story.html">Skip the questions · tell me everything →</a>
 </header>
 
 <main class="door">
   <section class="lede">
     <p class="eyebrow" id="eyebrow">A ledger · <span id="last">—</span></p>
-    <h1>What do you want <em>counted?</em></h1>
+    <h1>How do you want to <em>take this in?</em></h1>
     <p class="dek" id="dek"></p>
 
     <div class="q" id="q1">
-      <p class="qn">1 · What do you want to see?</p>
-      <h2>Pick what matters to you. Everything is always one tap away.</h2>
+      <p class="qn">1 of 3</p>
+      <h2>What do you want to see?</h2>
+      <p class="qsub">Pick what matters to you. Everything is always one tap away.</p>
       <div class="chips" id="c-what"></div>
     </div>
     <div class="q" id="q2">
-      <p class="qn">2 · Which years?</p>
-      <h2>Both terms, or one stretch of them.</h2>
+      <p class="qn">2 of 3</p>
+      <h2>Which years?</h2>
+      <p class="qsub">Both terms, or one stretch of them.</p>
       <div class="chips" id="c-when"></div>
     </div>
     <div class="q" id="q3">
-      <p class="qn">3 · How do you want to read?</p>
-      <h2>The story comes first. Skipping it is your call.</h2>
+      <p class="qn">3 of 3</p>
+      <h2>In what form?</h2>
+      <p class="qsub">The story comes first. Skipping it is your call.</p>
       <div class="chips" id="c-how"></div>
     </div>
 
@@ -162,7 +166,7 @@ const famColor = Object.fromEntries(T.familyOrder.map((k) => [k, T.families[k].c
 const state = { what: new Set(['all']), when: 'all', how: 'story' };
 const termOf = (it) => chTerm[it.chapter] || it.chapter;
 // both editions share one origin, so each topic remembers its own choices (corruption keeps the original key)
-const SETUP_KEY = T.key === 'corruption' ? 'thecount.setup' : `thecount.${T.key}.setup`;
+const SETUP_KEY = T.key === 'corruption' ? 'thetally.setup' : `thetally.${T.key}.setup`;
 
 // remembered choices, then the link's own, which win; keys this edition does not know are dropped
 try { const r = JSON.parse(localStorage.getItem(SETUP_KEY) || 'null'); if (r && r.what) { state.what = new Set(r.what.filter((k) => WHAT.some((w) => w.key === k))); if (!state.what.size) state.what.add('all'); state.when = WHEN.some((w) => w.key === r.when) ? r.when : 'all'; state.how = HOW.some((h) => h.key === r.how) ? r.how : 'story'; $('remembered').hidden = false; $('go').textContent = 'Continue →'; } } catch (_) {}
@@ -203,7 +207,7 @@ document.querySelector('.door').addEventListener('click', (e) => {
 });
 $('reset').addEventListener('click', () => { state.what = new Set(['all']); state.when = 'all'; state.how = 'story'; render(); });
 // forgetting resets everything the pages remember: the choices, and whether the story was opened or skipped
-$('forget').addEventListener('click', () => { try { [SETUP_KEY, 'thecount.' + T.key + '.story.seen', 'thecount.' + T.key + '.story.skipped'].forEach((k) => localStorage.removeItem(k)); } catch (_) {} $('remembered').hidden = true; $('go').textContent = 'Begin →'; });
+$('forget').addEventListener('click', () => { try { [SETUP_KEY, 'thetally.' + T.key + '.story.seen', 'thetally.' + T.key + '.story.skipped'].forEach((k) => localStorage.removeItem(k)); } catch (_) {} $('remembered').hidden = true; $('go').textContent = 'Begin →'; });
 $('go').addEventListener('click', () => { try { localStorage.setItem(SETUP_KEY, JSON.stringify({ what: [...state.what], when: state.when, how: state.how })); } catch (_) {} });
 
 // ── the wall, in ink: the acts you will read dark, the rest faint ─────────

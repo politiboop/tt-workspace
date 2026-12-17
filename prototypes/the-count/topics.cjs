@@ -1,4 +1,4 @@
-// Per-topic configuration for The Count. Everything a page needs to know about a topic that is not in the
+// Per-topic configuration for The Tally (The Count until October 27, 2026; the folder and the launch entry keep the old slug). Everything a page needs to know about a topic that is not in the
 // ledger itself lives here and is written into ledger.json as `topic`, so the four pages in src/ stay
 // topic-agnostic. Each topic is one ledger at the workspace root plus the Deep Dives data files it follows
 // as threads. The only editorial layers are: the family grouping of the ledger's labels (with a palette
@@ -9,7 +9,7 @@ const corruption = {
   key: 'corruption',
   out: '.',                                        // the root of the prototype is the corruption edition
   ledger: '../../trump-corruption-chronology.md',
-  name: 'The Count',
+  name: 'The Tally',
   edition: 'The corruption edition',
   kicker: 'a corruption ledger',                   // "A corruption ledger · 2017 to October 2026"
   unit: 'acts of corruption',                      // "317 acts of corruption in the ledger of Donald Trump ..."
@@ -67,6 +67,8 @@ const corruption = {
     introGap: 'One: the record does not show Trump keeping Congress from banning stock trading; it shows him backing a ban limited to Congress and attacking the one bill that also covered the president, so that sits in the last section among the law’s limits.',
     coldOpen: /crypto and memecoin income/i,          // which Appendix B row opens the story
     storybar: 'oversight and the law around Trump', // "What changed in <storybar>, then the count, era by era." on the other readings
+    // the author's take on the end screen: the two sentences about this edition's prologue, after the shared opening (story.html builds the rest from the ledger)
+    take: 'The prologue shows what was removed, loosened or turned before and during those months. It does not say that one caused the other, and neither will I. A reader who has walked the wall can decide that without my help.',
     // the prologue sweep's configuration (tools/workflows/prologue-sweep.js reads it through tools/args.cjs)
     prologue: {
       title: 'How the Stage Was Set',
@@ -100,7 +102,7 @@ const press = {
   key: 'press',
   out: 'press',
   ledger: '../../trump-press-chronology.md',
-  name: 'The Count',
+  name: 'The Tally',
   edition: 'The press edition',
   kicker: 'a ledger of actions against the press',
   unit: 'acts against the press and the public’s access to information',
@@ -154,6 +156,7 @@ const press = {
     introGap: '',
     coldOpen: /media and defamation lawsuits/i,      // Axios' count of media and defamation suits involving Trump, his businesses or his administration, in either direction
     storybar: 'access, licenses, public media, lawsuits, reporters’ records and public data',
+    take: 'The prologue orders the count’s own acts by subject, from access to the president to what the courts stopped. It does not say that one act caused another, and neither will I. A reader who has walked the wall can decide that without my help.',
     prologue: {
       title: 'What Changed Around the Press',
       intro: 'the acts that changed who controls access to the president, who regulates broadcasters, who funds public media, what the Justice Department may do to reporters, and what the law stops, with emphasis on the second term (2025 to October 2026) and first-term or campaign precedents where they explain the second',
